@@ -13,6 +13,9 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./company_intelligence.db"
 
+    # Comma-separated frontend origins
+    cors_origins: str = "http://localhost:5173"
+
     max_run_cost_usd: float = Field(default=0.50, gt=0)
     max_run_time_seconds: int = Field(default=600, gt=0)
 
@@ -25,6 +28,14 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        return [
+            origin.strip()
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
 
 
 @lru_cache
