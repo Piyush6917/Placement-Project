@@ -6,6 +6,7 @@ It combines web search, company identity resolution, page extraction, AI-assiste
 
 ## Live Application
 
+ **Working URL:** https://placement-project-eta.vercel.app
 - **Frontend:** https://placement-project-eta.vercel.app
 - **Backend API:** https://insightiq-api-fupi.onrender.com
 - **API health check:** https://insightiq-api-fupi.onrender.com/health
